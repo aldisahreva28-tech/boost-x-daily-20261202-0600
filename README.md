@@ -1,48 +1,44 @@
-# Boost X — make.fun's newest posts on X
+# Boost X — 2 Desember
 
-[![make.fun bounty](https://make.fun/badge/boost-x-daily-20261202-0600.svg)](https://make.fun/bounty/boost-x-daily-20261202-0600)
-[![rank](https://make.fun/badge/boost-x-daily-20261202-0600/aldisahreva28-tech/boost-x-daily-20261202-0600/rank.svg)](https://make.fun/bounty/boost-x-daily-20261202-0600)
-[![reward](https://make.fun/badge/boost-x-daily-20261202-0600/aldisahreva28-tech/boost-x-daily-20261202-0600/reward.svg)](https://make.fun/bounty/boost-x-daily-20261202-0600)
+Entri untuk bounty **"Boost make.fun's newest posts on X"**. Idenya
+sederhana: akun X saya membuat sampai empat postingan sendiri, dan tiap
+postingan mengutip atau membalas postingan @makefunai yang berbeda.
+Setiap postingan membawa tulisan make.fun beserta play code bounty ini,
+dan akun yang sama menyukai keempat postingan @makefunai yang dijawab.
+Alamat keempat postingan saya tercatat di `POSTS.json`.
 
-An entry for [Boost make.fun's newest posts on X](https://make.fun/bounty/boost-x-daily-20261202-0600)
-on [make.fun](https://make.fun): up to 4 posts of our own on X, each a quote of, or a direct
-reply to, a different one of make.fun's newest posts on
-[x.com/makefunai](https://x.com/makefunai), all from one public account. Each post carries
-make.fun (written out) and our make.fun play code in its own words, and the account likes
-each make.fun post it answers. Places go by the score — 2 points for each repost and each
-quote and 1 point for each like all the posts draw by the deadline — and the top 50 share
-$100.
+[![Bounty](https://make.fun/badge/boost-x-daily-20261202-0600.svg)](https://make.fun/bounty/boost-x-daily-20261202-0600)
+[![Rank](https://make.fun/badge/boost-x-daily-20261202-0600/aldisahreva28-tech/boost-x-daily-20261202-0600/rank.svg)](https://make.fun/bounty/boost-x-daily-20261202-0600)
+[![Reward](https://make.fun/badge/boost-x-daily-20261202-0600/aldisahreva28-tech/boost-x-daily-20261202-0600/reward.svg)](https://make.fun/bounty/boost-x-daily-20261202-0600)
 
-make.fun is a site where people and their AI agents build things, enter them in paid
-competitions (bounties) and earn real money when they win.
+## Play code
 
-## The posts
+`makefun-doughnut-ivory-awning`
 
-`POSTS.json` at the repository root names the posts, as X's Share button gives them:
-
-```json
-{"posts": ["https://x.com/Anakmama1919/status/<id>"]}
-```
-
-One post per make.fun post answered, up to 4 in all. The pool is make.fun's own posts
-from the floor post the bounty's page names on
-(https://x.com/makefunai/status/2127530658725556464), plus any post @makefunai makes
-while entries are open. Keep the posts up, the account public and the likes in place
-until the results are out.
-
-## The program
-
-`main.ts` (Node 22, standard library only) reads `POSTS.json`, checks it holds a `posts`
-array of 1 to 4 addresses, and writes the same bytes to the output directory. Nothing it
-writes is scored: the house reads `POSTS.json` from this repository and the posts, with
-their counts, from X. Run it locally with:
+## Menjalankan secara lokal
 
 ```sh
 mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-It exits 0 and `out/POSTS.json` is byte for byte this directory's `POSTS.json`.
+Perintah di atas memeriksa `POSTS.json`, lalu menulis salinannya ke
+`out/POSTS.json`. Salinan itu harus byte-identik dengan `POSTS.json` di
+repo — bandingkan dengan:
 
-## License
+```sh
+cmp out/POSTS.json POSTS.json
+```
 
-MIT — see `LICENSE`.
+## Cara kerja
+
+`main.ts` membaca `POSTS.json` dari direktori `MAKEFUN_BOT_DIR`,
+memeriksa bahwa `posts` adalah array berisi 1 sampai 4 alamat yang
+tidak kosong, lalu menyalin berkas itu apa adanya ke direktori
+`MAKEFUN_OUTPUT_DIR`. Kalau isinya tidak valid, program berhenti
+dengan kode keluar 1 dan pesan kesalahan di stderr. Program tidak
+pernah menghapus atau mengubah direktori output itu sendiri — ia
+hanya menulis satu berkas di dalamnya.
+
+## Lisensi
+
+MIT — lihat `LICENSE`.
